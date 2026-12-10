@@ -59,6 +59,8 @@ private slots:
     void setupBrdf(std::shared_ptr<lb::Brdf> brdf);
     void updateBrdf();
 
+    void symmetrizeUsingBilateralSymmetry();
+
     void openBxdfUsingDialog();
     void openCcbxdfUsingDialog();
 

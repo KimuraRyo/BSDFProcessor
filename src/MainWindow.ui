@@ -849,7 +849,7 @@
      <x>0</x>
      <y>0</y>
      <width>1000</width>
-     <height>30</height>
+     <height>33</height>
     </rect>
    </property>
    <widget class="QMenu" name="fileMenu">
@@ -897,6 +897,7 @@
     <property name="title">
      <string>&amp;Processors</string>
     </property>
+    <addaction name="actionSymmetrizeUsingBilateralSymmetry"/>
    </widget>
    <addaction name="fileMenu"/>
    <addaction name="viewMenu"/>
@@ -968,6 +969,14 @@
   <action name="actionfile1">
    <property name="text">
     <string>file1</string>
+   </property>
+  </action>
+  <action name="actionSymmetrizeUsingBilateralSymmetry">
+   <property name="text">
+    <string>Symmetrize BRDF/BTDF using bilateral symmetry</string>
+   </property>
+   <property name="toolTip">
+    <string>Symmetrizes a BRDF/BTDF across the incident plane</string>
    </property>
   </action>
  </widget>

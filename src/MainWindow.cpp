@@ -345,6 +345,16 @@ void MainWindow::updateBrdf()
     updateUi();
 }
 
+void MainWindow::symmetrizeUsingBilateralSymmetry()
+{
+    lb::Brdf* brdf = data_->getBrdfData();
+    if (!brdf) return;
+
+    lb::symmetrizeUsingBilateralSymmetry(brdf);
+
+    updateBrdf();
+}
+
 void MainWindow::openBxdfUsingDialog()
 {
     QString fileName = QFileDialog::getOpenFileName(this, "Open BRDF/BTDF File", QString(),
@@ -1039,6 +1049,9 @@ void MainWindow::createActions()
     connect(ui_->actionOpenCcbrdf,  SIGNAL(triggered()), this, SLOT(openCcbxdfUsingDialog()));
     connect(ui_->actionExport,      SIGNAL(triggered()), this, SLOT(exportDataUsingDialog()));
     connect(ui_->actionQuit,        SIGNAL(triggered()), this, SLOT(close()));
+
+    connect(ui_->actionSymmetrizeUsingBilateralSymmetry, SIGNAL(triggered()),
+            this, SLOT(symmetrizeUsingBilateralSymmetry()));
 
     connect(ui_->actionViewFront,   SIGNAL(triggered()), this, SLOT(viewFront()));
     connect(ui_->actionViewBack,    SIGNAL(triggered()), this, SLOT(viewBack()));
