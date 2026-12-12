@@ -467,7 +467,7 @@ lb::Spectrum MaterialData::findMaxPerWavelength(const lb::SampleSet& samples)
     for (int i1 = 0; i1 < samples.getNumAngles1(); ++i1) {
     for (int i2 = 0; i2 < samples.getNumAngles2(); ++i2) {
     for (int i3 = 0; i3 < samples.getNumAngles3(); ++i3) {
-        const lb::Spectrum& sp = samples.getSpectrum(i0, i1, i2, i3);
+        lb::ConstSpectrumView sp = samples.getSpectrum(i0, i1, i2, i3);
         maxSp = maxSp.cwiseMax(sp);
     }}}}
 
